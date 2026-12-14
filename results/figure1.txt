@@ -1,0 +1,26 @@
+Figure 1 of Vural (2026): the four-state example
+
+initial subset E({k1}) = {k1}
+classical: A1 = move(S, a) = {k2}
+classical: A2 = E(A1) = {k2, k3}   -> subset {k2, k3}, rejecting: the word a is rejected
+layered:   Z = A2 minus A1 = {k3}   (added by the closure)
+layered:   A3 = move(E(Z), a) = {k4}   (the symbol applied a second time)
+layered:   target = A2 u A3 = {k2, k3, k4}, accepting: the word a is accepted
+the classical DFA rejects a; the layered DFA accepts a and aa
+
+words accepted by the source automaton: ['aa']
+retained subsets: classical 4, layered 4
+classical DFA accepts a / aa / aaa: False / True / False
+layered DFA   accepts a / aa / aaa: True / True / False
+
+classical transitions:
+   {k1} -a-> {k2, k3}
+   {k2, k3} -a-> {k4}
+  *{k4} -a-> {}
+   {} -a-> {}
+
+layered transitions:
+   {k1} -a-> {k2, k3, k4}
+  *{k2, k3, k4} -a-> {k4}
+  *{k4} -a-> {}
+   {} -a-> {}
