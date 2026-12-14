@@ -1,0 +1,4 @@
+# Only the drawing and chart code needs a third-party package.
+# The automata code, the constructions, the product construction, the counting
+# and the tests use the Python standard library only.
+matplotlib>=3.5
